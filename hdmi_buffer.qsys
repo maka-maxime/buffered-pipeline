@@ -1,0 +1,187 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<system name="$${FILENAME}">
+ <component
+   name="$${FILENAME}"
+   displayName="$${FILENAME}"
+   version="1.0"
+   description=""
+   tags=""
+   categories="" />
+ <parameter name="bonusData"><![CDATA[bonusData 
+{
+   element alt_vip_cl_cvo_0
+   {
+      datum _sortIndex
+      {
+         value = "2";
+         type = "int";
+      }
+   }
+   element clk_hdmi
+   {
+      datum _sortIndex
+      {
+         value = "0";
+         type = "int";
+      }
+   }
+   element tpg_1080p
+   {
+      datum _sortIndex
+      {
+         value = "1";
+         type = "int";
+      }
+   }
+}
+]]></parameter>
+ <parameter name="clockCrossingAdapter" value="HANDSHAKE" />
+ <parameter name="device" value="10M50DAF484C8GES" />
+ <parameter name="deviceFamily" value="MAX 10" />
+ <parameter name="deviceSpeedGrade" value="8" />
+ <parameter name="fabricMode" value="QSYS" />
+ <parameter name="generateLegacySim" value="false" />
+ <parameter name="generationId" value="0" />
+ <parameter name="globalResetBus" value="false" />
+ <parameter name="hdlLanguage" value="VERILOG" />
+ <parameter name="hideFromIPCatalog" value="false" />
+ <parameter name="lockedInterfaceDefinition" value="" />
+ <parameter name="maxAdditionalLatency" value="1" />
+ <parameter name="projectName" value="" />
+ <parameter name="sopcBorderPoints" value="false" />
+ <parameter name="systemHash" value="0" />
+ <parameter name="testBenchDutName" value="" />
+ <parameter name="timeStamp" value="0" />
+ <parameter name="useTestBenchNamingPattern" value="false" />
+ <instanceScript></instanceScript>
+ <interface
+   name="alt_vip_cl_cvo_0_clocked_video"
+   internal="alt_vip_cl_cvo_0.clocked_video"
+   type="conduit"
+   dir="end" />
+ <interface name="clk" internal="clk_hdmi.clk_in" type="clock" dir="end" />
+ <interface name="reset" internal="clk_hdmi.clk_in_reset" type="reset" dir="end" />
+ <module
+   name="alt_vip_cl_cvo_0"
+   kind="alt_vip_cl_cvo"
+   version="25.1"
+   enabled="1">
+  <parameter name="ACCEPT_COLOURS_IN_SEQ" value="0" />
+  <parameter name="ACCEPT_SYNC" value="0" />
+  <parameter name="ANC_LINE" value="0" />
+  <parameter name="AP_LINE" value="0" />
+  <parameter name="AUTO_DEVICE" value="10M50DAF484C8GES" />
+  <parameter name="AUTO_DEVICE_FAMILY" value="MAX 10" />
+  <parameter name="AUTO_DEVICE_SPEEDGRADE" value="8" />
+  <parameter name="BPS" value="8" />
+  <parameter name="CLOCKS_ARE_SAME" value="1" />
+  <parameter name="COLOUR_PLANES_ARE_IN_PARALLEL" value="1" />
+  <parameter name="CONTEXT_WIDTH" value="8" />
+  <parameter name="COUNT_STEP_IS_PIP_VALUE" value="0" />
+  <parameter name="DST_WIDTH" value="8" />
+  <parameter name="FIELD0_ANC_LINE" value="0" />
+  <parameter name="FIELD0_V_BACK_PORCH" value="0" />
+  <parameter name="FIELD0_V_BLANK" value="0" />
+  <parameter name="FIELD0_V_FRONT_PORCH" value="0" />
+  <parameter name="FIELD0_V_RISING_EDGE" value="0" />
+  <parameter name="FIELD0_V_SYNC_LENGTH" value="0" />
+  <parameter name="FIFO_DEPTH" value="1920" />
+  <parameter name="F_FALLING_EDGE" value="0" />
+  <parameter name="F_RISING_EDGE" value="0" />
+  <parameter name="GENERATE_SYNC" value="0" />
+  <parameter name="H_ACTIVE_PIXELS" value="1920" />
+  <parameter name="H_BACK_PORCH" value="148" />
+  <parameter name="H_BLANK" value="280" />
+  <parameter name="H_FRONT_PORCH" value="88" />
+  <parameter name="H_SYNC_LENGTH" value="44" />
+  <parameter name="INTERLACED" value="0" />
+  <parameter name="LOW_LATENCY" value="0" />
+  <parameter name="NO_OF_CHANNELS" value="1" />
+  <parameter name="NO_OF_MODES" value="1" />
+  <parameter name="NUMBER_OF_COLOUR_PLANES" value="3" />
+  <parameter name="PIXELS_IN_PARALLEL" value="1" />
+  <parameter name="SRC_WIDTH" value="8" />
+  <parameter name="STD_WIDTH" value="1" />
+  <parameter name="TASK_WIDTH" value="8" />
+  <parameter name="THRESHOLD" value="1919" />
+  <parameter name="USE_CONTROL" value="0" />
+  <parameter name="USE_EMBEDDED_SYNCS" value="0" />
+  <parameter name="V_ACTIVE_LINES" value="1080" />
+  <parameter name="V_BACK_PORCH" value="36" />
+  <parameter name="V_BLANK" value="45" />
+  <parameter name="V_FRONT_PORCH" value="4" />
+  <parameter name="V_SYNC_LENGTH" value="5" />
+ </module>
+ <module name="clk_hdmi" kind="clock_source" version="25.1" enabled="1">
+  <parameter name="clockFrequency" value="50000000" />
+  <parameter name="clockFrequencyKnown" value="true" />
+  <parameter name="inputClockFrequency" value="0" />
+  <parameter name="resetSynchronousEdges" value="NONE" />
+ </module>
+ <module name="tpg_1080p" kind="alt_vip_cl_tpg" version="25.1" enabled="1">
+  <parameter name="AUTO_DEVICE" value="10M50DAF484C8GES" />
+  <parameter name="AUTO_DEVICE_SPEEDGRADE" value="8" />
+  <parameter name="BITS_PER_SYMBOL" value="8" />
+  <parameter name="COLOR_PLANES_ARE_IN_PARALLEL" value="1" />
+  <parameter name="COLOR_SPACE_0" value="RGB_444" />
+  <parameter name="COLOR_SPACE_1" value="RGB_444" />
+  <parameter name="COLOR_SPACE_2" value="RGB_444" />
+  <parameter name="COLOR_SPACE_3" value="RGB_444" />
+  <parameter name="COLOR_SPACE_4" value="RGB_444" />
+  <parameter name="COLOR_SPACE_5" value="RGB_444" />
+  <parameter name="COLOR_SPACE_6" value="RGB_444" />
+  <parameter name="COLOR_SPACE_7" value="RGB_444" />
+  <parameter name="DEFAULT_BOARDER" value="1" />
+  <parameter name="FAMILY" value="MAX 10" />
+  <parameter name="INTERLACING" value="PROGRESSIVE" />
+  <parameter name="LIMITED_READBACK" value="0" />
+  <parameter name="MAX_HEIGHT" value="1080" />
+  <parameter name="MAX_WIDTH" value="1920" />
+  <parameter name="NUMBER_OF_COLOR_PLANES" value="2" />
+  <parameter name="NUM_CORES" value="1" />
+  <parameter name="OUTPUT_FORMAT" value="4.4.4" />
+  <parameter name="PATTERN_0" value="colorbars" />
+  <parameter name="PATTERN_1" value="colorbars" />
+  <parameter name="PATTERN_2" value="colorbars" />
+  <parameter name="PATTERN_3" value="colorbars" />
+  <parameter name="PATTERN_4" value="colorbars" />
+  <parameter name="PATTERN_5" value="colorbars" />
+  <parameter name="PATTERN_6" value="colorbars" />
+  <parameter name="PATTERN_7" value="colorbars" />
+  <parameter name="PIPELINE_READY" value="0" />
+  <parameter name="PIXELS_IN_PARALLEL" value="1" />
+  <parameter name="RUNTIME_CONTROL" value="0" />
+  <parameter name="UNIFORM_VALUE_BCR" value="16" />
+  <parameter name="UNIFORM_VALUE_GCB" value="16" />
+  <parameter name="UNIFORM_VALUE_RY" value="16" />
+ </module>
+ <connection
+   kind="avalon_streaming"
+   version="25.1"
+   start="tpg_1080p.dout"
+   end="alt_vip_cl_cvo_0.din" />
+ <connection
+   kind="clock"
+   version="25.1"
+   start="clk_hdmi.clk"
+   end="alt_vip_cl_cvo_0.main_clock" />
+ <connection
+   kind="clock"
+   version="25.1"
+   start="clk_hdmi.clk"
+   end="tpg_1080p.main_clock" />
+ <connection
+   kind="reset"
+   version="25.1"
+   start="clk_hdmi.clk_reset"
+   end="tpg_1080p.main_reset" />
+ <connection
+   kind="reset"
+   version="25.1"
+   start="clk_hdmi.clk_reset"
+   end="alt_vip_cl_cvo_0.main_reset" />
+ <interconnectRequirement for="$system" name="qsys_mm.clockCrossingAdapter" value="HANDSHAKE" />
+ <interconnectRequirement for="$system" name="qsys_mm.enableEccProtection" value="FALSE" />
+ <interconnectRequirement for="$system" name="qsys_mm.insertDefaultSlave" value="FALSE" />
+ <interconnectRequirement for="$system" name="qsys_mm.maxAdditionalLatency" value="1" />
+</system>
