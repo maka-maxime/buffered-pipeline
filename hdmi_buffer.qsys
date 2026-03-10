@@ -6,7 +6,7 @@
    version="1.0"
    description=""
    tags=""
-   categories="" />
+   categories="System" />
  <parameter name="bonusData"><![CDATA[bonusData 
 {
    element alt_vip_cl_cvo_0
@@ -33,6 +33,14 @@
          type = "int";
       }
    }
+   element video_buffer_0
+   {
+      datum _sortIndex
+      {
+         value = "3";
+         type = "int";
+      }
+   }
 }
 ]]></parameter>
  <parameter name="clockCrossingAdapter" value="HANDSHAKE" />
@@ -47,7 +55,7 @@
  <parameter name="hideFromIPCatalog" value="false" />
  <parameter name="lockedInterfaceDefinition" value="" />
  <parameter name="maxAdditionalLatency" value="1" />
- <parameter name="projectName" value="" />
+ <parameter name="projectName">buffered_pipeline.qpf</parameter>
  <parameter name="sopcBorderPoints" value="false" />
  <parameter name="systemHash" value="0" />
  <parameter name="testBenchDutName" value="" />
@@ -155,11 +163,27 @@
   <parameter name="UNIFORM_VALUE_GCB" value="16" />
   <parameter name="UNIFORM_VALUE_RY" value="16" />
  </module>
+ <module name="video_buffer_0" kind="video_buffer" version="1.0" enabled="1">
+  <parameter name="EMPTY_SIZE" value="2" />
+  <parameter name="HORIZONTAL_RES" value="1920" />
+  <parameter name="PIXEL_SIZE" value="24" />
+  <parameter name="VERTICAL_RES" value="1080" />
+ </module>
+ <connection
+   kind="avalon_streaming"
+   version="25.1"
+   start="video_buffer_0.dout"
+   end="alt_vip_cl_cvo_0.din" />
  <connection
    kind="avalon_streaming"
    version="25.1"
    start="tpg_1080p.dout"
-   end="alt_vip_cl_cvo_0.din" />
+   end="video_buffer_0.din" />
+ <connection
+   kind="clock"
+   version="25.1"
+   start="clk_hdmi.clk"
+   end="video_buffer_0.clock" />
  <connection
    kind="clock"
    version="25.1"
@@ -180,6 +204,11 @@
    version="25.1"
    start="clk_hdmi.clk_reset"
    end="alt_vip_cl_cvo_0.main_reset" />
+ <connection
+   kind="reset"
+   version="25.1"
+   start="clk_hdmi.clk_reset"
+   end="video_buffer_0.reset" />
  <interconnectRequirement for="$system" name="qsys_mm.clockCrossingAdapter" value="HANDSHAKE" />
  <interconnectRequirement for="$system" name="qsys_mm.enableEccProtection" value="FALSE" />
  <interconnectRequirement for="$system" name="qsys_mm.insertDefaultSlave" value="FALSE" />
