@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <EnsembleReport name="hdmi_buffer" kind="hdmi_buffer" version="1.0" fabric="QSYS">
  <!-- Format version 25.1 1129 (Future versions may contain additional information.) -->
- <!-- 2026.03.10.15:48:50 -->
+ <!-- 2026.03.10.17:15:18 -->
  <!-- A collection of modules and connections -->
  <parameter name="AUTO_GENERATION_ID">
   <type>java.lang.Integer</type>
-  <value>1773154130</value>
+  <value>1773159318</value>
   <derived>false</derived>
   <enabled>true</enabled>
   <visible>false</visible>
@@ -1744,7 +1744,7 @@ the requested settings for a module instance. -->
   </parameter>
   <parameter name="BORDER_WIDTH">
    <type>int</type>
-   <value>200</value>
+   <value>420</value>
    <derived>false</derived>
    <enabled>true</enabled>
    <visible>true</visible>

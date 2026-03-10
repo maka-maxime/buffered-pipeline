@@ -11,7 +11,7 @@ entity custom_buffer is
     EMPTY_SIZE : integer := 2;
     HORIZONTAL_RES : integer := 1920;
     VERTICAL_RES : integer := 1080;
-    BORDER_WIDTH : integer := 200
+    BORDER_WIDTH : integer := 500
   );
   port (
     main_clock : in std_logic;
@@ -231,12 +231,13 @@ begin
           buffered_data <= (WORD_LENGTH-1 downto 0 => '0');
         end if;
         ram_write_addr <= std_logic_vector(to_unsigned(pixel_index, 11));
-        if (pixel_line < BORDER_WIDTH) or (pixel_line >= VERTICAL_RES-BORDER_WIDTH)
+        if ((pixel_line >= BORDER_WIDTH) and (pixel_line < VERTICAL_RES-BORDER_WIDTH-1))
+        and ((pixel_index >= BORDER_WIDTH) and (pixel_index < HORIZONTAL_RES-BORDER_WIDTH-1))
         then
-          ram_write_data <= (WORD_LENGTH-1 downto PIXEL_SIZE => '0') & greyscale_24(PIXEL_SIZE-1 downto 0);
-        else
           ram_write_data <= (WORD_LENGTH-1 downto PIXEL_SIZE => '0') & raw_data(PIXEL_SIZE-1 downto 0);
-        end if;
+        else
+          ram_write_data <= (WORD_LENGTH-1 downto PIXEL_SIZE => '0') & greyscale_24(PIXEL_SIZE-1 downto 0);
+          end if;
       end if;
     end if;
   end process;

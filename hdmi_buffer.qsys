@@ -164,6 +164,7 @@
   <parameter name="UNIFORM_VALUE_RY" value="16" />
  </module>
  <module name="video_buffer_0" kind="video_buffer" version="1.0" enabled="1">
+  <parameter name="BORDER_WIDTH" value="420" />
   <parameter name="EMPTY_SIZE" value="2" />
   <parameter name="HORIZONTAL_RES" value="1920" />
   <parameter name="PIXEL_SIZE" value="24" />
