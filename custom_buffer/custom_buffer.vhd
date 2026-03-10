@@ -203,7 +203,7 @@ begin
       pixel_line  <= 0;
 
     elsif rising_edge(main_clock) then
-      if raw_ready = '1' then
+      if raw_ready = '1' and raw_valid = '1' then
         if pixel_index = HORIZONTAL_RES-1 then
           pixel_index <= 0;
 
@@ -223,7 +223,7 @@ begin
   process(main_clock)
   begin
     if rising_edge(main_clock) then
-      if r_raw_valid = '1' then
+      if raw_ready = '1' and raw_valid = '1' then
         if pixel_line /= 0 then
           ram_read_addr <= std_logic_vector(to_unsigned(pixel_index, 11));
           buffered_data <= ram_read_data;
